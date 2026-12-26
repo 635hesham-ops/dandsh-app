@@ -1,21 +1,38 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080808"><meta name="description" content="DANDSH - متجر الملابس">
-<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="DANDSH - متجر الملابس">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
 <title>DANDSH | دندش</title>
 </head>
+
 <body>
+
 <header class="topbar">
   <button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button>
-  <a class="brand" href="#"><span class="crown">♛</span><span>DANDSH<small>FASHION STORE</small></span></a>
-  <button class="icon-btn cart-trigger" id="cartBtn" aria-label="السلة">🛒 <b id="cartCount">0</b></button>
+  <a class="brand" href="#">
+    <span class="crown">♛</span>
+    <span>DANDSH<small>FASHION STORE</small></span>
+  </a>
+  <button class="icon-btn cart-trigger" id="cartBtn" aria-label="السلة">
+    🛒 <b id="cartCount">0</b>
+  </button>
 </header>
+
 <section class="hero">
-  <div class="hero-copy"><p class="eyebrow">WEAR THE DIFFERENCE</p><h1>أناقتك تبدأ من هنا</h1><p>اختار إطلالتك من مجموعة دندش الجديدة.</p><a class="primary-link" href="#products">تسوق الآن ←</a></div>
+  <div class="hero-copy">
+    <p class="eyebrow">WEAR THE DIFFERENCE</p>
+    <h1>أناقتك تبدأ من هنا</h1>
+    <p>اختار إطلالتك من مجموعة دندش الجديدة.</p>
+    <a class="primary-link" href="#products">تسوق الآن ←</a>
+  </div>
   <div class="hero-mark">D<span>♛</span></div>
 </section>
+
 <nav class="filters" aria-label="تصنيفات المنتجات">
   <button class="filter active" data-filter="الكل">الكل</button>
   <button class="filter" data-filter="جاكيتات">جاكيتات</button>
@@ -23,16 +40,92 @@
   <button class="filter" data-filter="تيشيرتات">تيشيرتات</button>
   <button class="filter" data-filter="بنطلونات">بنطلونات</button>
 </nav>
+
 <main class="content">
-  <div class="section-heading"><div><p class="eyebrow">OUR COLLECTION</p><h2>أحدث المنتجات</h2></div><span>اختار القطعة المناسبة ليك</span></div>
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">OUR COLLECTION</p>
+      <h2>أحدث المنتجات</h2>
+    </div>
+    <span>اختار القطعة المناسبة ليك</span>
+  </div>
   <section id="products" class="products" aria-live="polite"></section>
 </main>
+
+<!-- قسم التواصل الجديد -->
+<section class="contact-section" id="contact">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">GET IN TOUCH</p>
+      <h2>تواصل معانا</h2>
+    </div>
+    <span>إحنا هنا لخدمتك</span>
+  </div>
+
+  <div class="contact-grid">
+
+    <a class="contact-card" href="https://wa.me/201226891912" target="_blank" rel="noopener">
+      واتساب 1
+      <strong>01226891912</strong>
+    </a>
+
+    <a class="contact-card" href="https://wa.me/201212177853" target="_blank" rel="noopener">
+      واتساب 2
+      <strong>01212177853</strong>
+    </a>
+
+    <a class="contact-card" href="https://www.facebook.com/share/1ATtHxJ8wv/?mibextid=wwXIfr" target="_blank" rel="noopener">
+      Facebook
+      <strong>تابعنا على فيسبوك</strong>
+    </a>
+
+    <a class="contact-card" href="https://www.instagram.com/dndsh_marka?dmpr=bTdlbThqd2tweGY5" target="_blank" rel="noopener">
+      Instagram
+      <strong>تابعنا على إنستجرام</strong>
+    </a>
+
+    <a class="contact-card" href="https://www.tiktok.com/@dndshmarka?_r=1&_t=ZS-9CQ3zBzg84E" target="_blank" rel="noopener">
+      TikTok
+      <strong>تابعنا على تيك توك</strong>
+    </a>
+
+    <a class="contact-card" href="https://maps.google.com/?q=31.264620,32.300198" target="_blank" rel="noopener">
+      موقعنا
+      <strong>افتح العنوان على الخريطة</strong>
+    </a>
+
+  </div>
+</section>
+
 <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
-  <div class="drawer-head"><h2>سلة المشتريات</h2><button class="icon-btn" id="closeCart">✕</button></div>
+  <div class="drawer-head">
+    <h2>سلة المشتريات</h2>
+    <button class="icon-btn" id="closeCart">✕</button>
+  </div>
+
   <div id="cartItems" class="cart-items"></div>
-  <div class="cart-bottom"><div class="total-line"><span>الإجمالي</span><strong id="cartTotal">0 جنيه</strong></div><button class="primary-btn" id="checkoutBtn">إتمام الطلب عبر واتساب</button></div>
+
+  <div class="cart-bottom">
+    <div class="total-line">
+      <span>الإجمالي</span>
+      <strong id="cartTotal">0 جنيه</strong>
+    </div>
+    <button class="primary-btn" id="checkoutBtn">
+      إتمام الطلب عبر واتساب
+    </button>
+  </div>
 </aside>
+
 <div class="scrim" id="scrim"></div>
-<footer><div class="brand footer-brand"><span class="crown">♛</span><span>DANDSH<small>FASHION STORE</small></span></div><p>© DANDSH — جميع الحقوق محفوظة</p></footer>
+
+<footer>
+  <div class="brand footer-brand">
+    <span class="crown">♛</span>
+    <span>DANDSH<small>FASHION STORE</small></span>
+  </div>
+  <p>© DANDSH — جميع الحقوق محفوظة</p>
+</footer>
+
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
