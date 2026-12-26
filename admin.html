@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DANDSH | لوحة الإدارة</title>
+  <style>
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;display:grid;place-items:center;
+      background:#080808;color:#fff;font-family:Arial,sans-serif;
+      padding:20px
+    }
+    .panel{
+      width:100%;max-width:390px;background:#151515;
+      border:1px solid #333;border-radius:16px;padding:30px;
+      text-align:center
+    }
+    .logo{font-size:34px;font-weight:900;letter-spacing:3px}
+    p{color:#aaa;font-size:14px}
+    input,button{
+      width:100%;padding:15px;margin-top:14px;
+      border-radius:8px;font-size:16px
+    }
+    input{background:#080808;color:white;border:1px solid #444}
+    button{background:white;color:black;border:0;font-weight:bold;cursor:pointer}
+    #message{min-height:22px;color:#ff7777}
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <div class="logo">DANDSH</div>
+    <p>لوحة إدارة المتجر</p>
+    <form id="loginForm">
+      <input id="password" type="password"
+        placeholder="كلمة مرور الإدارة" required>
+      <button type="submit">تسجيل الدخول</button>
+    </form>
+    <p id="message"></p>
+  </main>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const message = document.getElementById('message');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      message.textContent = 'جاري التحقق...';
+
+      try {
+        const response = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          credentials: 'include',
+          body: JSON.stringify({
+            password: document.getElementById('password').value
+          })
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          message.style.color = '#7ee7a1';
+          message.textContent = 'تم تسجيل الدخول';
+        } else {
+          message.textContent = result.error || 'كلمة المرور غير صحيحة';
+        }
+      } catch {
+        message.textContent = 'خدمة تسجيل الدخول لم يتم إعدادها بعد';
+      }
+    });
+  </script>
+</body>
+</html>
